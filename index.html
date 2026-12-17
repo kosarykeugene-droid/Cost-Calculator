@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Газ чи Бензин</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        .result-box {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #e9ecef;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .winner {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .winner.gas {
+            color: #198754;
+        }
+        .winner.petrol {
+            color: #0d6efd;
+        }
+        .details {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.5;
+        }
+        .consumption-info {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Газ чи Бензин</h1>
+
+    <div class="input-group">
+        <label for="petrolPrice">Ціна бензину (грн/л)</label>
+        <input type="number" id="petrolPrice" step="0.01" min="0" placeholder="Наприклад, 56.50" inputmode="decimal">
+    </div>
+
+    <div class="input-group">
+        <label for="gasPrice">Ціна газу (грн/л)</label>
+        <input type="number" id="gasPrice" step="0.01" min="0" placeholder="Наприклад, 34.00" inputmode="decimal">
+    </div>
+
+    <div class="result-box" id="resultBox">
+        <div class="details">Введіть ціни на обидва види пального</div>
+    </div>
+
+    <div class="consumption-info" id="consumptionInfo"></div>
+</div>
+
+<script>
+    // === НАЛАШТУВАННЯ РОЗХОДУ (літрів на 100 км) ===
+    const PETROL_CONSUMPTION = 8.5;
+    const GAS_CONSUMPTION = 12.5;
+    // ==============================================
+
+    const petrolInput = document.getElementById('petrolPrice');
+    const gasInput = document.getElementById('gasPrice');
+    const resultBox = document.getElementById('resultBox');
+    const consumptionInfo = document.getElementById('consumptionInfo');
+
+    consumptionInfo.textContent = `Встановлений розхід: бензин — ${PETROL_CONSUMPTION} л/100 км, газ — ${GAS_CONSUMPTION} л/100 км.`;
+
+    // Відновлення останніх введених цін із пам'яті браузера
+    petrolInput.value = localStorage.getItem('lastPetrolPrice') || '';
+    gasInput.value = localStorage.getItem('lastGasPrice') || '';
+
+    function calculate() {
+        const pPrice = parseFloat(petrolInput.value.replace(',', '.'));
+        const gPrice = parseFloat(gasInput.value.replace(',', '.'));
+
+        if (!isNaN(pPrice)) localStorage.setItem('lastPetrolPrice', petrolInput.value);
+        if (!isNaN(gPrice)) localStorage.setItem('lastGasPrice', gasInput.value);
+
+        if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
+            resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
+            return;
+        }
+
+        const petrolCost100 = pPrice * PETROL_CONSUMPTION;
+        const gasCost100 = gPrice * GAS_CONSUMPTION;
+        const diff = Math.abs(petrolCost100 - gasCost100);
+
+        let winnerText = '';
+        let winnerClass = '';
+
+        if (gasCost100 < petrolCost100) {
+            winnerText = 'Вигідніше на газу';
+            winnerClass = 'gas';
+        } else if (petrolCost100 < gasCost100) {
+            winnerText = 'Вигідніше на бензині';
+            winnerClass = 'petrol';
+        } else {
+            winnerText = 'Вартість однакова';
+            winnerClass = '';
+        }
+
+        const diffText = diff > 0 
+            ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км` 
+            : 'Різниці немає';
+
+        resultBox.innerHTML = `
+            <div class="winner ${winnerClass}">${winnerText}</div>
+            <div class="details">
+                ${diffText}<br>
+                Бензин: ${petrolCost100.toFixed(0)} грн / 100 км<br>
+                Газ: ${gasCost100.toFixed(0)} грн / 100 км
+            </div>
+        `;
+    }
+
+    petrolInput.addEventListener('input', calculate);
+    gasInput.addEventListener('input', calculate);
+
+    // Початковий розрахунок, якщо ціни були збережені
+    calculate();
+</script>
+
+</body>
+</html>
