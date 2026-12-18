@@ -3,114 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Газ чи Бензин</title>
+    <title>Газ чи Бензин — Калькулятор</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f4f4f9;
-            color: #222;
+            background: radial-gradient(circle at top right, #0f3d21 0%, #0a140e 45%, #050706 100%);
+            color: #e9f5ed;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
             padding: 16px;
-            box-sizing: border-box;
         }
+
         .card {
-            background: #fff;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(160deg, #111a14 0%, #0b100d 100%);
+            padding: 28px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 211, 102, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 197, 94, 0.08);
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
+            position: relative;
+            overflow: hidden;
         }
-        h1 {
-            font-size: 22px;
+
+        /* Верхня акцентна смуга у стилі стели АЗС */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #16a34a, #4ade80, #16a34a);
+        }
+
+        .header {
             text-align: center;
-            margin-top: 0;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            margin: 0;
+            color: #ffffff;
+        }
+
         .input-group {
             margin-bottom: 16px;
         }
+
         label {
-            display: block;
-            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
             font-weight: 600;
-            margin-bottom: 6px;
+            color: #a3c2ae;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
+
+        .fuel-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: #050706;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .fuel-tag.petrol {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .fuel-tag.gas {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+        }
+
         input {
             width: 100%;
-            padding: 12px;
-            font-size: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            box-sizing: border-box;
+            padding: 14px 16px;
+            font-size: 24px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #ffffff;
+            background-color: #070b08;
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
+
+        input::placeholder {
+            color: #4b6354;
+            font-weight: 500;
+            font-size: 18px;
+        }
+
         input:focus {
             outline: none;
-            border-color: #007bff;
+            border-color: #4ade80;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
         }
+
         .result-box {
             margin-top: 24px;
-            padding: 16px;
-            border-radius: 8px;
-            background-color: #e9ecef;
+            padding: 18px 16px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #0d1610 0%, #070b08 100%);
+            border: 1px solid rgba(74, 222, 128, 0.2);
             text-align: center;
-            min-height: 80px;
+            min-height: 112px;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
+
+        .result-box.gas-win {
+            border-color: rgba(74, 222, 128, 0.55);
+            box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.08);
+        }
+
+        .result-box.petrol-win {
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.08);
+        }
+
         .winner {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 0.2px;
         }
+
         .winner.gas {
-            color: #198754;
+            color: #4ade80;
         }
+
         .winner.petrol {
-            color: #0d6efd;
+            color: #fbbf24;
         }
+
         .details {
             font-size: 15px;
-            color: #333;
-            line-height: 1.5;
+            color: #c2d6c8;
+            line-height: 1.6;
         }
-        .consumption-info {
-            margin-top: 16px;
-            font-size: 13px;
-            color: #666;
-            text-align: center;
-            line-height: 1.4;
+
+        .economy {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 8px;
         }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 10px;
+            margin-top: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            font-variant-numeric: tabular-nums;
+            font-size: 14px;
+        }
+
+        .cost-row strong {
+            color: #ffffff;
+        }
+
         .reset-btn {
             display: none;
-            margin: 12px auto 0;
-            padding: 6px 12px;
-            font-size: 13px;
-            color: #0d6efd;
-            background: transparent;
-            border: 1px solid #0d6efd;
-            border-radius: 6px;
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            border-radius: 8px;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .footer-info {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+            color: #7c9484;
+            text-align: center;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <h1>Газ чи Бензин</h1>
+    <div class="header">
+        <div class="badge">Калькулятор АЗС</div>
+        <h1>Газ чи Бензин</h1>
+    </div>
 
     <div class="input-group">
-        <label for="petrolPrice">Ціна бензину (грн/л)</label>
+        <label for="petrolPrice">
+            <span>Ціна бензину (грн/л)</span>
+            <span class="fuel-tag petrol">A-95</span>
+        </label>
         <input type="number" id="petrolPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
     </div>
 
     <div class="input-group">
-        <label for="gasPrice">Ціна газу (грн/л)</label>
+        <label for="gasPrice">
+            <span>Ціна газу (грн/л)</span>
+            <span class="fuel-tag gas">LPG</span>
+        </label>
         <input type="number" id="gasPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
     </div>
 
@@ -120,8 +253,10 @@
 
     <button class="reset-btn" id="resetBtn" type="button">Повернути авто-ціни</button>
 
-    <div class="consumption-info" id="consumptionInfo"></div>
-    <div class="consumption-info" id="priceSourceInfo" style="margin-top: 6px;"></div>
+    <div class="footer-info">
+        <div id="consumptionInfo"></div>
+        <div id="priceSourceInfo" style="margin-top: 4px;"></div>
+    </div>
 </div>
 
 <script>
@@ -139,11 +274,13 @@
 
     let latestAutoPrices = null;
 
-    consumptionInfo.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км, газ — ${GAS_CONSUMPTION} л/100 км.`;
+    consumptionInfo.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км • газ — ${GAS_CONSUMPTION} л/100 км`;
 
     function calculate() {
         const pPrice = parseFloat(petrolInput.value.replace(',', '.'));
         const gPrice = parseFloat(gasInput.value.replace(',', '.'));
+
+        resultBox.classList.remove('gas-win', 'petrol-win');
 
         if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
             resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
@@ -160,12 +297,13 @@
         if (gasCost100 < petrolCost100) {
             winnerText = 'Вигідніше на газу';
             winnerClass = 'gas';
+            resultBox.classList.add('gas-win');
         } else if (petrolCost100 < gasCost100) {
             winnerText = 'Вигідніше на бензині';
             winnerClass = 'petrol';
+            resultBox.classList.add('petrol-win');
         } else {
             winnerText = 'Вартість однакова';
-            winnerClass = '';
         }
 
         const diffText = diff > 0
@@ -174,10 +312,14 @@
 
         resultBox.innerHTML = `
             <div class="winner ${winnerClass}">${winnerText}</div>
-            <div class="details">
-                ${diffText}<br>
-                Бензин: ${petrolCost100.toFixed(0)} грн / 100 км<br>
-                Газ: ${gasCost100.toFixed(0)} грн / 100 км
+            <div class="economy">${diffText}</div>
+            <div class="cost-row">
+                <span>Бензин (A-95)</span>
+                <strong>${petrolCost100.toFixed(0)} грн / 100 км</strong>
+            </div>
+            <div class="cost-row">
+                <span>Газ (LPG)</span>
+                <strong>${gasCost100.toFixed(0)} грн / 100 км</strong>
             </div>
         `;
     }
@@ -194,8 +336,8 @@
             priceSourceInfo.textContent = `Авто-ціни: ${data.source} (${data.updated_at})`;
             calculate();
         } catch (err) {
-            petrolInput.placeholder = 'Наприклад, 56.50';
-            gasInput.placeholder = 'Наприклад, 34.00';
+            petrolInput.placeholder = 'Наприклад, 76.50';
+            gasInput.placeholder = 'Наприклад, 56.90';
             petrolInput.value = localStorage.getItem('lastPetrolPrice') || '';
             gasInput.value = localStorage.getItem('lastGasPrice') || '';
             priceSourceInfo.textContent = 'Авто-ціни недоступні, введіть вручну';
@@ -207,7 +349,7 @@
         localStorage.setItem('lastPetrolPrice', petrolInput.value);
         localStorage.setItem('lastGasPrice', gasInput.value);
         if (latestAutoPrices) {
-            resetBtn.style.display = 'inline-block';
+            resetBtn.style.display = 'block';
         }
         calculate();
     }
