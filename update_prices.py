@@ -13,22 +13,32 @@ def fetch_html(url: str) -> str:
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
-def parse_price(html: str, label_pattern: str):
-    # Шукаємо рядок таблиці, що містить назву пального, і першу ціну після нього
-    pattern = rf"{label_pattern}.*?<td[^>]*>\s*([0-9]+[.,][0-9]+)"
-    match = re.search(pattern, html, re.IGNORECASE | re.DOTALL)
-    if match:
-        return float(match.group(1).replace(",", "."))
+def parse_price(html: str, label_patterns: list[str]):
+    clean_html = (
+        html.replace("&nbsp;", " ")
+        .replace("&shy;", "")
+        .replace("\xad", "")
+    )
+    for label_pattern in label_patterns:
+        pattern = rf"{label_pattern}.*?<td[^>]*>\s*([0-9]+[.,][0-9]+)"
+        match = re.search(pattern, clean_html, re.IGNORECASE | re.DOTALL)
+        if match:
+            return float(match.group(1).replace(",", "."))
     return None
 
 def main():
     html = fetch_html(URL)
 
-    petrol = parse_price(html, r"Бензин\s+А-95(?!\+)")
-    gas = parse_price(html, r"Газ\s+автомобільний")
+    petrol = parse_price(html, [
+        r"Бензин\s+А-95(?!\+)",
+    ])
+    gas = parse_price(html, [
+        r"Газ\s+автомобільний",
+        r"Газ\s+автомобильный",
+    ])
 
     if petrol is None or gas is None:
-        raise ValueError(f"Не вдалося розпарсити ціни (А-95: {petrol}, Газ: {gas}). Можливо, змінилася верстка.")
+        raise ValueError(f"Не вдалося розпарсити ціни (А-95: {petrol}, Газ: {gas}).")
 
     data = {
         "petrol": petrol,
