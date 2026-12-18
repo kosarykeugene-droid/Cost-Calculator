@@ -32,5 +32,6 @@ jobs:
             echo "Ціни не змінилися"
           else
             git commit -m "chore: update fuel prices"
+            git pull --rebase origin main
             git push
           fi
