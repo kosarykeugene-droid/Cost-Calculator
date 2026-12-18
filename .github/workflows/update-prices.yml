@@ -1,0 +1,37 @@
+name: Update Fuel Prices
+
+on:
+  schedule:
+    # Щодня о 05:00 UTC (07:00 за зимовим / 08:00 за літнім київським часом)
+    - cron: '0 5 * * *'
+  workflow_dispatch: # Дозволяє запускати вручну через вкладку Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run price scraper
+        run: python update_prices.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          if git diff --staged --quiet; then
+            echo "Ціни не змінилися"
+          else
+            git commit -m "chore: update fuel prices"
+            git push
+          fi
