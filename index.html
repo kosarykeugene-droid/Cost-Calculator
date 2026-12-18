@@ -84,6 +84,18 @@
             font-size: 13px;
             color: #666;
             text-align: center;
+            line-height: 1.4;
+        }
+        .reset-btn {
+            display: none;
+            margin: 12px auto 0;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #0d6efd;
+            background: transparent;
+            border: 1px solid #0d6efd;
+            border-radius: 6px;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -94,19 +106,22 @@
 
     <div class="input-group">
         <label for="petrolPrice">Ціна бензину (грн/л)</label>
-        <input type="number" id="petrolPrice" step="0.01" min="0" placeholder="Наприклад, 56.50" inputmode="decimal">
+        <input type="number" id="petrolPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
     </div>
 
     <div class="input-group">
         <label for="gasPrice">Ціна газу (грн/л)</label>
-        <input type="number" id="gasPrice" step="0.01" min="0" placeholder="Наприклад, 34.00" inputmode="decimal">
+        <input type="number" id="gasPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
     </div>
 
     <div class="result-box" id="resultBox">
-        <div class="details">Введіть ціни на обидва види пального</div>
+        <div class="details">Завантаження цін...</div>
     </div>
 
+    <button class="reset-btn" id="resetBtn" type="button">Повернути авто-ціни</button>
+
     <div class="consumption-info" id="consumptionInfo"></div>
+    <div class="consumption-info" id="priceSourceInfo" style="margin-top: 6px;"></div>
 </div>
 
 <script>
@@ -119,19 +134,16 @@
     const gasInput = document.getElementById('gasPrice');
     const resultBox = document.getElementById('resultBox');
     const consumptionInfo = document.getElementById('consumptionInfo');
+    const priceSourceInfo = document.getElementById('priceSourceInfo');
+    const resetBtn = document.getElementById('resetBtn');
 
-    consumptionInfo.textContent = `Встановлений розхід: бензин — ${PETROL_CONSUMPTION} л/100 км, газ — ${GAS_CONSUMPTION} л/100 км.`;
+    let latestAutoPrices = null;
 
-    // Відновлення останніх введених цін із пам'яті браузера
-    petrolInput.value = localStorage.getItem('lastPetrolPrice') || '';
-    gasInput.value = localStorage.getItem('lastGasPrice') || '';
+    consumptionInfo.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км, газ — ${GAS_CONSUMPTION} л/100 км.`;
 
     function calculate() {
         const pPrice = parseFloat(petrolInput.value.replace(',', '.'));
         const gPrice = parseFloat(gasInput.value.replace(',', '.'));
-
-        if (!isNaN(pPrice)) localStorage.setItem('lastPetrolPrice', petrolInput.value);
-        if (!isNaN(gPrice)) localStorage.setItem('lastGasPrice', gasInput.value);
 
         if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
             resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
@@ -156,8 +168,8 @@
             winnerClass = '';
         }
 
-        const diffText = diff > 0 
-            ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км` 
+        const diffText = diff > 0
+            ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км`
             : 'Різниці немає';
 
         resultBox.innerHTML = `
@@ -170,11 +182,49 @@
         `;
     }
 
-    petrolInput.addEventListener('input', calculate);
-    gasInput.addEventListener('input', calculate);
+    async function loadAutoPrices() {
+        try {
+            const response = await fetch('prices.json?t=' + Date.now());
+            if (!response.ok) throw new Error('Файл prices.json не знайдено');
+            const data = await response.json();
 
-    // Початковий розрахунок, якщо ціни були збережені
-    calculate();
+            latestAutoPrices = data;
+            petrolInput.value = data.petrol;
+            gasInput.value = data.gas;
+            priceSourceInfo.textContent = `Авто-ціни: ${data.source} (${data.updated_at})`;
+            calculate();
+        } catch (err) {
+            petrolInput.placeholder = 'Наприклад, 56.50';
+            gasInput.placeholder = 'Наприклад, 34.00';
+            petrolInput.value = localStorage.getItem('lastPetrolPrice') || '';
+            gasInput.value = localStorage.getItem('lastGasPrice') || '';
+            priceSourceInfo.textContent = 'Авто-ціни недоступні, введіть вручну';
+            calculate();
+        }
+    }
+
+    function onManualInput() {
+        localStorage.setItem('lastPetrolPrice', petrolInput.value);
+        localStorage.setItem('lastGasPrice', gasInput.value);
+        if (latestAutoPrices) {
+            resetBtn.style.display = 'inline-block';
+        }
+        calculate();
+    }
+
+    resetBtn.addEventListener('click', () => {
+        if (latestAutoPrices) {
+            petrolInput.value = latestAutoPrices.petrol;
+            gasInput.value = latestAutoPrices.gas;
+            resetBtn.style.display = 'none';
+            calculate();
+        }
+    });
+
+    petrolInput.addEventListener('input', onManualInput);
+    gasInput.addEventListener('input', onManualInput);
+
+    loadAutoPrices();
 </script>
 
 </body>
