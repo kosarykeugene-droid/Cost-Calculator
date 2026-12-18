@@ -4,6 +4,8 @@ import urllib.request
 from datetime import datetime, timezone
 
 URL = "https://upg.ua/cini-na-palne/"
+TARGET_REGION = "Львівська"  # За потреби змініть, наприклад, на "Київська"
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Accept-Language": "uk-UA,uk;q=0.9",
@@ -14,31 +16,49 @@ def main():
     with urllib.request.urlopen(req, timeout=20) as resp:
         html = resp.read().decode("utf-8", errors="ignore")
 
-    clean_html = html.replace("&nbsp;", " ").replace("&shy;", "").replace("\xad", "")
+    # Знаходимо всі JSON-об'єкти з цінами по областях
+    objects = re.findall(
+        r'\{"RegionID":\d+,"RegionName":"[^"]+","AveragePrice":"[0-9.]+","FuelTypeId":\d+,"Title":"[^"]+"\}',
+        html
+    )
 
-    # 1. Виводимо в лог контекст навколо A-95 та Газ, щоб побачити точну структуру
-    print("=== ДІАГНОСТИКА A-95 ===")
-    for i, m in enumerate(re.finditer(r"[AА]-95", clean_html, re.IGNORECASE)):
-        snippet = clean_html[max(0, m.start() - 100):m.end() + 150].replace("\n", " ")
-        print(f"[{i}] {snippet}")
-        if i >= 4:
-            break
+    if not objects:
+        raise ValueError("Не знайдено JSON-об'єктів з цінами на сторінці upg.ua")
 
-    print("=== ДІАГНОСТИКА ГАЗ ===")
-    for i, m in enumerate(re.finditer(r"\bГаз\b", clean_html, re.IGNORECASE)):
-        snippet = clean_html[max(0, m.start() - 100):m.end() + 150].replace("\n", " ")
-        print(f"[{i}] {snippet}")
-        if i >= 4:
-            break
+    petrol = None
+    gas = None
 
-    # 2. Пошук строго по JSON-даних, якщо сайт передає їх у скрипті
-    prices_match = re.findall(r'"(?:a95|A-95|gas|lpg)"[^}]{0,120}', clean_html, re.IGNORECASE)
-    if prices_match:
-        print("=== ЗНАЙДЕНО JSON-ФРАГМЕНТИ ===")
-        for item in prices_match[:5]:
-            print(item)
+    for raw_obj in objects:
+        item = json.loads(raw_obj)
+        region = item.get("RegionName", "")
+        title = item.get("Title", "")
+        fuel_id = item.get("FuelTypeId")
+        price = float(item["AveragePrice"])
 
-    raise RuntimeError("Діагностика завершена. Скопіюйте вивід вище в чат для точного налаштування парсера.")
+        if TARGET_REGION.lower() in region.lower():
+            if title == "A-95" or fuel_id == 2:
+                petrol = price
+            elif title == "Газ" or fuel_id == 4:
+                gas = price
+
+    if petrol is None or gas is None:
+        available_regions = sorted({json.loads(o)["RegionName"] for o in objects})
+        raise ValueError(
+            f"Не знайдено ціни для області '{TARGET_REGION}' "
+            f"(A-95: {petrol}, Газ: {gas}). Доступні області: {', '.join(available_regions)}"
+        )
+
+    data = {
+        "petrol": petrol,
+        "gas": gas,
+        "source": f"UPG ({TARGET_REGION} обл.)",
+        "updated_at": datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC"),
+    }
+
+    with open("prices.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    print(f"Успішно оновлено ({TARGET_REGION}): A-95 = {petrol}, Газ = {gas}")
 
 if __name__ == "__main__":
     main()
