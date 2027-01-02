@@ -15,7 +15,7 @@
             color: #eef2f5;
             min-height: 100vh;
             margin: 0;
-            padding: 28px 16px;
+            padding: 72px 16px 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -80,6 +80,257 @@
         @keyframes floatUkrnafta {
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(-140px, -120px) scale(1.12); }
+        }
+
+        /* ===== КНОПКА ВІДКРИТТЯ БОКОВОЇ ПАНЕЛІ ===== */
+        .car-menu-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #eef2f5;
+            background: rgba(15, 22, 18, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s, background 0.2s;
+        }
+
+        .car-menu-btn:hover {
+            border-color: rgba(74, 222, 128, 0.5);
+            background: rgba(20, 30, 24, 0.95);
+        }
+
+        .car-menu-btn:active {
+            transform: scale(0.96);
+        }
+
+        .car-menu-btn .active-name {
+            color: #4ade80;
+            font-weight: 600;
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ===== ОВЕРЛЕЙ ТА ВИЇЗНА ПАНЕЛЬ ЗЛІВА ===== */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 310px;
+            max-width: 88vw;
+            background: linear-gradient(180deg, #0d1410 0%, #090d12 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.7);
+            z-index: 40;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+
+        .drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .drawer-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .drawer-close {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #cbd5e1;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .drawer-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .car-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .car-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .car-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .car-item.active {
+            border-color: rgba(74, 222, 128, 0.6);
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .car-item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .car-item-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .car-item-stats {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .car-delete-btn {
+            background: transparent;
+            border: none;
+            color: #f87171;
+            font-size: 16px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s, background 0.2s;
+        }
+
+        .car-delete-btn:hover {
+            opacity: 1;
+            background: rgba(248, 113, 113, 0.14);
+        }
+
+        .add-car-form {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .add-car-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #a3c2ae;
+            margin: 0 0 2px;
+        }
+
+        .drawer-input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #070b08;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .drawer-input:focus {
+            border-color: #4ade80;
+        }
+
+        .drawer-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .drawer-save-btn {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #052e16;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.15s;
+        }
+
+        .drawer-save-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .drawer-save-btn:active {
+            transform: scale(0.97);
+        }
+
+        .drawer-note {
+            margin-top: auto;
+            padding-top: 16px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.45;
         }
 
         /* ===== СІТКА КАРТОК ===== */
@@ -352,7 +603,7 @@
             color: #ffffff;
         }
 
-        input {
+        .card input {
             width: 100%;
             padding: 13px 16px;
             font-size: 24px;
@@ -362,13 +613,13 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input::placeholder {
+        .card input::placeholder {
             color: #51606e;
             font-weight: 500;
             font-size: 17px;
         }
 
-        input:focus {
+        .card input:focus {
             outline: none;
         }
 
@@ -562,6 +813,37 @@
 <div class="bg-orb orb-upg"></div>
 <div class="bg-orb orb-ukrnafta"></div>
 
+<!-- Кнопка відкриття бокової панелі зліва -->
+<button class="car-menu-btn" id="openDrawerBtn" type="button">
+    <span>Авто:</span>
+    <span class="active-name" id="activeCarLabel">Базове авто</span>
+</button>
+
+<!-- Оверлей та виїзна панель -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="carDrawer" aria-label="Меню вибору автомобіля">
+    <div class="drawer-header">
+        <h3 class="drawer-title">Мої авто</h3>
+        <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Закрити">&times;</button>
+    </div>
+
+    <div class="car-list" id="carList"></div>
+
+    <form class="add-car-form" id="addCarForm">
+        <div class="add-car-title">Додати своє авто</div>
+        <input class="drawer-input" type="text" id="newCarName" placeholder="Назва (напр. Golf 4)" maxlength="30" required>
+        <div class="drawer-row">
+            <input class="drawer-input" type="number" id="newCarPetrol" step="0.1" min="0.1" placeholder="Бензин л/100" inputmode="decimal" required>
+            <input class="drawer-input" type="number" id="newCarGas" step="0.1" min="0.1" placeholder="Газ л/100" inputmode="decimal" required>
+        </div>
+        <button class="drawer-save-btn" type="submit">Зберегти авто</button>
+    </form>
+
+    <div class="drawer-note">
+        Додані авто зберігаються лише у вашому браузері (localStorage) та не відображаються іншим користувачам.
+    </div>
+</aside>
+
 <div class="grid">
     <!-- UPG -->
     <div class="card upg" id="card-upg">
@@ -643,14 +925,50 @@
 </div>
 
 <script>
-    // === НАЛАШТУВАННЯ РОЗХОДУ (літрів на 100 км) ===
-    const PETROL_CONSUMPTION = 8.5;
-    const GAS_CONSUMPTION = 12.5;
-    // ==============================================
+    // === БАЗОВЕ АВТО (зашито в коді) ===
+    const DEFAULT_CAR = {
+        id: 'default',
+        name: 'Базове авто',
+        petrol: 8.5,
+        gas: 12.5,
+        isDefault: true
+    };
+    // ===================================
 
-    document.querySelectorAll('.consumption-info').forEach(el => {
-        el.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км • газ — ${GAS_CONSUMPTION} л/100 км`;
-    });
+    const CARS_STORAGE_KEY = 'fuelCalc_customCars';
+    const ACTIVE_CAR_KEY = 'fuelCalc_activeCarId';
+
+    let petrolConsumption = DEFAULT_CAR.petrol;
+    let gasConsumption = DEFAULT_CAR.gas;
+
+    function loadCustomCars() {
+        try {
+            const raw = localStorage.getItem(CARS_STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveCustomCars(cars) {
+        localStorage.setItem(CARS_STORAGE_KEY, JSON.stringify(cars));
+    }
+
+    function getAllCars() {
+        return [DEFAULT_CAR, ...loadCustomCars()];
+    }
+
+    function getActiveCar() {
+        const activeId = localStorage.getItem(ACTIVE_CAR_KEY) || 'default';
+        return getAllCars().find(c => c.id === activeId) || DEFAULT_CAR;
+    }
+
+    function updateConsumptionLabels(car) {
+        document.getElementById('activeCarLabel').textContent = car.name;
+        document.querySelectorAll('.consumption-info').forEach(el => {
+            el.textContent = `Розхід: бензин — ${car.petrol} л/100 км • газ — ${car.gas} л/100 км`;
+        });
+    }
 
     function animateValue(element, target, duration = 450) {
         const start = 0;
@@ -659,11 +977,8 @@
         function step(now) {
             const progress = Math.min((now - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(start + (target - start) * eased);
-            element.textContent = current;
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
+            element.textContent = Math.round(start + (target - start) * eased);
+            if (progress < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
     }
@@ -708,8 +1023,8 @@
                 return;
             }
 
-            const petrolCost100 = pPrice * PETROL_CONSUMPTION;
-            const gasCost100 = gPrice * GAS_CONSUMPTION;
+            const petrolCost100 = pPrice * petrolConsumption;
+            const gasCost100 = gPrice * gasConsumption;
             const maxCost = Math.max(petrolCost100, gasCost100);
             const diff = Math.abs(petrolCost100 - gasCost100);
 
@@ -813,13 +1128,129 @@
         petrolInput.addEventListener('input', onManualInput);
         gasInput.addEventListener('input', onManualInput);
 
-        return { setAutoData, setFallback };
+        return { setAutoData, setFallback, recalculate: calculate };
     }
 
     const stations = {
         upg: createStation('upg'),
         ukrnafta: createStation('ukrnafta'),
     };
+
+    // === ЛОГІКА БОКОВОЇ ПАНЕЛІ ===
+    const drawer = document.getElementById('carDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const carListEl = document.getElementById('carList');
+    const addCarForm = document.getElementById('addCarForm');
+
+    function openDrawer() {
+        renderCarList();
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+    }
+
+    function closeDrawer() {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+    }
+
+    function applyCar(car) {
+        petrolConsumption = car.petrol;
+        gasConsumption = car.gas;
+        localStorage.setItem(ACTIVE_CAR_KEY, car.id);
+        updateConsumptionLabels(car);
+        stations.upg.recalculate();
+        stations.ukrnafta.recalculate();
+        renderCarList();
+    }
+
+    function renderCarList() {
+        const cars = getAllCars();
+        const activeId = getActiveCar().id;
+        carListEl.innerHTML = '';
+
+        cars.forEach(car => {
+            const item = document.createElement('div');
+            item.className = 'car-item' + (car.id === activeId ? ' active' : '');
+
+            const info = document.createElement('div');
+            info.className = 'car-item-info';
+
+            const name = document.createElement('div');
+            name.className = 'car-item-name';
+            name.textContent = car.name;
+
+            const stats = document.createElement('div');
+            stats.className = 'car-item-stats';
+            stats.textContent = `A-95: ${car.petrol} л • Газ: ${car.gas} л`;
+
+            info.appendChild(name);
+            info.appendChild(stats);
+            item.appendChild(info);
+
+            item.addEventListener('click', () => {
+                applyCar(car);
+                closeDrawer();
+            });
+
+            if (!car.isDefault) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'car-delete-btn';
+                delBtn.type = 'button';
+                delBtn.title = 'Видалити авто';
+                delBtn.innerHTML = '&times;';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const updated = loadCustomCars().filter(c => c.id !== car.id);
+                    saveCustomCars(updated);
+                    if (localStorage.getItem(ACTIVE_CAR_KEY) === car.id) {
+                        applyCar(DEFAULT_CAR);
+                    } else {
+                        renderCarList();
+                    }
+                });
+                item.appendChild(delBtn);
+            }
+
+            carListEl.appendChild(item);
+        });
+    }
+
+    addCarForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newCarName').value.trim();
+        const petrol = parseFloat(document.getElementById('newCarPetrol').value.replace(',', '.'));
+        const gas = parseFloat(document.getElementById('newCarGas').value.replace(',', '.'));
+
+        if (!name || isNaN(petrol) || isNaN(gas) || petrol <= 0 || gas <= 0) return;
+
+        const newCar = {
+            id: 'car_' + Date.now(),
+            name,
+            petrol,
+            gas,
+            isDefault: false
+        };
+
+        const customCars = loadCustomCars();
+        customCars.push(newCar);
+        saveCustomCars(customCars);
+
+        addCarForm.reset();
+        applyCar(newCar);
+        closeDrawer();
+    });
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+
+    // Початкова ініціалізація
+    const initialCar = getActiveCar();
+    petrolConsumption = initialCar.petrol;
+    gasConsumption = initialCar.gas;
+    updateConsumptionLabels(initialCar);
 
     async function loadAllPrices() {
         try {
