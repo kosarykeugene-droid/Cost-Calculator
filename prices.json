@@ -1,6 +1,13 @@
 {
-  "petrol": 73.63,
-  "gas": 54.9,
-  "source": "UPG (Львівська обл.)",
-  "updated_at": "02.01.2027 05:30 UTC"
+  "updated_at": "02.01.2027 12:50 UTC",
+  "upg": {
+    "petrol": 73.63,
+    "gas": 54.9,
+    "source": "UPG (Львівська обл.)"
+  },
+  "ukrnafta": {
+    "petrol": 72.9,
+    "gas": 52.9,
+    "source": "UKRNAFTA (Мінфін)"
+  }
 }
