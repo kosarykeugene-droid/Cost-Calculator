@@ -15,7 +15,7 @@
             color: #eef2f5;
             min-height: 100vh;
             margin: 0;
-            padding: 72px 16px 40px;
+            padding: 72px 16px 48px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -583,23 +583,10 @@
             border-radius: 6px;
         }
 
-        .fuel-tag.petrol {
-            background: linear-gradient(135deg, #f59e0b, #fbbf24);
-        }
-
-        .fuel-tag.gas {
-            background: linear-gradient(135deg, #22c55e, #4ade80);
-        }
-
-        .card.ukrnafta .fuel-tag.petrol {
-            background: linear-gradient(135deg, #e2e8f0, #ffffff);
-            color: #0f172a;
-        }
-
-        .card.ukrnafta .fuel-tag.gas {
-            background: linear-gradient(135deg, #2563eb, #60a5fa);
-            color: #ffffff;
-        }
+        .fuel-tag.petrol { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .fuel-tag.gas { background: linear-gradient(135deg, #22c55e, #4ade80); }
+        .card.ukrnafta .fuel-tag.petrol { background: linear-gradient(135deg, #e2e8f0, #ffffff); color: #0f172a; }
+        .card.ukrnafta .fuel-tag.gas { background: linear-gradient(135deg, #2563eb, #60a5fa); color: #ffffff; }
 
         .card input {
             width: 100%;
@@ -617,9 +604,7 @@
             font-size: 17px;
         }
 
-        .card input:focus {
-            outline: none;
-        }
+        .card input:focus { outline: none; }
 
         .result-box {
             margin-top: 22px;
@@ -664,54 +649,15 @@
         .card.ukrnafta .winner.gas { color: #60a5fa; }
         .card.ukrnafta .winner.petrol { color: #ffffff; }
 
-        .details {
-            font-size: 15px;
-            color: #c2d0da;
-            line-height: 1.5;
-        }
+        .details { font-size: 15px; color: #c2d0da; line-height: 1.5; }
+        .economy { font-size: 15px; color: #ffffff; margin-bottom: 12px; }
+        .economy strong { font-variant-numeric: tabular-nums; }
 
-        .economy {
-            font-size: 15px;
-            color: #ffffff;
-            margin-bottom: 12px;
-        }
-
-        .economy strong {
-            font-variant-numeric: tabular-nums;
-        }
-
-        .bar-item {
-            margin-top: 8px;
-            text-align: left;
-        }
-
-        .bar-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #cbd5e1;
-            margin-bottom: 4px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .bar-label strong {
-            color: #ffffff;
-        }
-
-        .bar-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.07);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        .bar-item { margin-top: 8px; text-align: left; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+        .bar-label strong { color: #ffffff; }
+        .bar-track { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.07); border-radius: 999px; overflow: hidden; }
+        .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
         .card.upg .bar-fill.petrol { background: linear-gradient(90deg, #d97706, #fbbf24); }
         .card.upg .bar-fill.gas { background: linear-gradient(90deg, #16a34a, #4ade80); }
@@ -779,16 +725,25 @@
             50% { opacity: 0.4; transform: scale(0.8); }
         }
 
-        /* ===== ІНТЕРАКТИВНА ЗАПРАВНА КОЛОНКА ===== */
+        /* ===== РЕАЛІСТИЧНА ІНТЕРАКТИВНА КОЛОНКА ===== */
         .pump-section {
+            --accent: #4ade80;
+            --accent-dark: #16a34a;
+            --accent-glow: rgba(74, 222, 128, 0.45);
+            --accent-soft: rgba(34, 197, 94, 0.14);
+            --body-top: #1d2622;
+            --body-mid: #101613;
+            --body-bot: #090d0b;
+            --frame-edge: #2f4037;
+
             width: 100%;
             max-width: 860px;
             margin-top: 28px;
-            padding: 24px 20px;
-            border-radius: 16px;
-            background: linear-gradient(160deg, rgba(16, 22, 19, 0.92) 0%, rgba(8, 12, 10, 0.96) 100%);
+            padding: 26px 20px 30px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.09) 0%, rgba(10, 14, 12, 0.96) 65%);
             border: 1px solid rgba(74, 222, 128, 0.28);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
             position: relative;
             z-index: 1;
             display: flex;
@@ -796,99 +751,149 @@
             align-items: center;
             user-select: none;
             -webkit-user-select: none;
-            transition: border-color 0.35s ease;
+            transition: border-color 0.35s ease, background 0.35s ease;
         }
 
         .pump-section.theme-ukrnafta {
-            background: linear-gradient(160deg, rgba(14, 21, 31, 0.92) 0%, rgba(8, 11, 16, 0.96) 100%);
-            border-color: rgba(96, 165, 250, 0.32);
+            --accent: #60a5fa;
+            --accent-dark: #2563eb;
+            --accent-glow: rgba(96, 165, 250, 0.5);
+            --accent-soft: rgba(59, 130, 246, 0.16);
+            --body-top: #192433;
+            --body-mid: #0e151f;
+            --body-bot: #080c12;
+            --frame-edge: #2c4059;
+
+            background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.11) 0%, rgba(9, 12, 18, 0.96) 65%);
+            border-color: rgba(96, 165, 250, 0.34);
         }
 
         .pump-top-title {
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #4ade80;
-            margin-bottom: 6px;
+            letter-spacing: 1.4px;
+            color: var(--accent);
+            margin-bottom: 4px;
             text-align: center;
-        }
-
-        .pump-section.theme-ukrnafta .pump-top-title {
-            color: #60a5fa;
         }
 
         .pump-subtitle {
             font-size: 13px;
             color: #94a3b8;
-            margin-bottom: 18px;
+            margin-bottom: 22px;
             text-align: center;
         }
 
-        .pump-layout {
+        .pump-stage {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             gap: 28px;
             flex-wrap: wrap;
             width: 100%;
-        }
-
-        /* Корпус колонки */
-        .dispenser {
-            width: 240px;
-            background: linear-gradient(180deg, #1b2420 0%, #0d1210 100%);
-            border: 2px solid #2d3d35;
-            border-radius: 14px 14px 8px 8px;
-            padding: 16px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             position: relative;
         }
 
-        .pump-section.theme-ukrnafta .dispenser {
-            background: linear-gradient(180deg, #182230 0%, #0c1118 100%);
-            border-color: #2c3f57;
+        /* Деталізована металева колонка */
+        .dispenser-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
         }
 
-        .dispenser-header {
-            text-align: center;
+        .dispenser-canopy {
+            width: 278px;
+            height: 22px;
+            background: linear-gradient(180deg, #334155 0%, #111827 70%, #090d14 100%);
+            border-radius: 10px 10px 2px 2px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), inset 0 2px 2px rgba(255, 255, 255, 0.12);
+            position: relative;
+            z-index: 2;
+        }
+
+        .dispenser-canopy::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 14px;
+            right: 14px;
+            height: 3px;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            border-radius: 2px;
+        }
+
+        .dispenser-body {
+            width: 256px;
+            background: linear-gradient(90deg, var(--body-bot) 0%, var(--body-top) 14%, var(--body-mid) 50%, var(--body-top) 86%, var(--body-bot) 100%);
+            border-left: 2px solid var(--frame-edge);
+            border-right: 2px solid var(--frame-edge);
+            padding: 16px 16px 18px;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Декоративні болти */
+        .bolt {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #94a3b8, #1e293b);
+            box-shadow: inset 0 1px 1px rgba(0,0,0,0.8);
+        }
+        .bolt.tl { top: 8px; left: 8px; }
+        .bolt.tr { top: 8px; right: 8px; }
+        .bolt.bl { bottom: 8px; left: 8px; }
+        .bolt.br { bottom: 8px; right: 8px; }
+
+        /* Лайтбокс на корпусі */
+        .lightbox {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #05130a;
+            font-weight: 900;
             font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            padding: 5px 8px;
+            letter-spacing: 0.7px;
+            text-align: center;
+            padding: 7px 8px;
             border-radius: 6px;
-            background: linear-gradient(90deg, #16a34a, #22c55e);
-            color: #052e16;
-            margin-bottom: 12px;
+            box-shadow: 0 0 16px var(--accent-glow), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+            margin-bottom: 14px;
+            text-transform: uppercase;
         }
 
-        .pump-section.theme-ukrnafta .dispenser-header {
-            background: linear-gradient(90deg, #2563eb, #60a5fa);
+        .pump-section.theme-ukrnafta .lightbox {
             color: #ffffff;
         }
 
-        .dispenser-screen {
-            background: #040705;
-            border: 2px solid #25332b;
-            border-radius: 8px;
-            padding: 12px;
-            font-family: "Courier New", Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        /* Заглиблене скляне LED-табло */
+        .lcd-bezel {
+            background: #0a0d0c;
+            border: 3px solid #27322d;
+            border-radius: 10px;
+            padding: 12px 12px 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        .pump-section.theme-ukrnafta .dispenser-screen {
-            background: #04060a;
-            border-color: #223247;
+        .lcd-bezel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 40%, transparent 100%);
+            pointer-events: none;
         }
 
         .lcd-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
-            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 5px 0;
         }
 
         .lcd-row:last-child {
@@ -897,32 +902,46 @@
         }
 
         .lcd-label {
-            font-size: 11px;
-            color: #6b7280;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            text-transform: uppercase;
+            font-size: 10px;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #7c8b99;
         }
 
         .lcd-value {
-            font-size: 22px;
-            font-weight: 800;
-            color: #4ade80;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--accent);
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
-        }
-
-        .pump-section.theme-ukrnafta .lcd-value {
-            color: #60a5fa;
-            text-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+            text-shadow: 0 0 10px var(--accent-glow);
+            letter-spacing: 0.5px;
         }
 
         .lcd-value.price {
-            font-size: 17px;
+            font-size: 18px;
             color: #fbbf24;
-            text-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
         }
 
+        /* Решітка вентиляції */
+        .vent-grille {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 0 8px;
+        }
+
+        .vent-slit {
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #000000, #232d29);
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Кнопки керування колонкою */
         .dispenser-actions {
             display: flex;
             gap: 8px;
@@ -936,34 +955,32 @@
             font-weight: 700;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.06);
+            background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
             color: #e2e8f0;
             cursor: pointer;
-            transition: background 0.2s, transform 0.15s;
+            transition: background 0.2s, transform 0.12s;
         }
 
-        .pump-btn:hover {
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .pump-btn:active {
-            transform: scale(0.96);
-        }
+        .pump-btn:hover { background: rgba(255, 255, 255, 0.16); }
+        .pump-btn:active { transform: scale(0.96); }
 
         .pump-btn.hold-pour {
-            background: rgba(34, 197, 94, 0.18);
-            border-color: rgba(74, 222, 128, 0.45);
-            color: #4ade80;
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
         }
 
-        .pump-section.theme-ukrnafta .pump-btn.hold-pour {
-            background: rgba(59, 130, 246, 0.2);
-            border-color: rgba(96, 165, 250, 0.5);
-            color: #93c5fd;
+        .dispenser-base {
+            width: 282px;
+            height: 20px;
+            background: linear-gradient(180deg, #1f2937 0%, #0b0f14 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px 4px 8px 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
         }
 
-        /* Тримач пістолета */
-        .nozzle-dock {
+        /* Боковий тримач пістолета */
+        .holster-panel {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -971,90 +988,75 @@
         }
 
         .nozzle-slot {
-            width: 110px;
-            height: 110px;
+            width: 128px;
+            height: 158px;
             border-radius: 14px;
-            border: 2px dashed rgba(255, 255, 255, 0.2);
-            background: rgba(0, 0, 0, 0.28);
+            background: linear-gradient(160deg, #11181c 0%, #070a0c 100%);
+            border: 2px solid var(--frame-edge);
+            box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.9), 0 8px 20px rgba(0, 0, 0, 0.6);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             position: relative;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .nozzle-slot:hover {
-            border-color: rgba(74, 222, 128, 0.55);
-            background: rgba(34, 197, 94, 0.08);
+            border-color: var(--accent);
+            box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.9), 0 0 18px var(--accent-glow);
         }
 
         .nozzle-hint {
             font-size: 12px;
             color: #94a3b8;
             text-align: center;
-            max-width: 170px;
-            line-height: 1.4;
+            max-width: 195px;
+            line-height: 1.45;
         }
 
-        /* Шланг SVG поверх екрана */
+        /* Оверлей для шланга та Canvas-частинок */
         .hose-overlay {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 45;
+            z-index: 44;
             display: none;
         }
+        .hose-overlay.active { display: block; }
 
-        .hose-overlay.active {
-            display: block;
+        .fuel-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 46;
         }
 
-        /* Плаваючий пістолет біля курсора */
+        /* Деталізований плаваючий пістолет */
         .floating-nozzle {
             position: fixed;
-            width: 90px;
-            height: 90px;
+            width: 128px;
+            height: 128px;
             pointer-events: none;
             z-index: 50;
             display: none;
-            transform: translate(-18px, -18px);
-            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+            transform: translate(-22px, -24px);
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.8));
         }
 
-        .floating-nozzle.active {
-            display: block;
+        .floating-nozzle.active { display: block; }
+
+        .nozzle-trigger {
+            transform-origin: 64px 56px;
+            transition: transform 0.08s ease;
         }
 
-        .fuel-stream {
-            position: absolute;
-            width: 6px;
-            height: 0;
-            left: 10px;
-            top: 46px;
-            background: linear-gradient(180deg, #4ade80, rgba(74, 222, 128, 0.15));
-            border-radius: 999px;
+        .floating-nozzle.pouring .nozzle-trigger {
             transform: rotate(-18deg);
-            transform-origin: top center;
-            opacity: 0;
-            transition: height 0.12s ease, opacity 0.12s ease;
-        }
-
-        .fuel-stream.theme-ukrnafta {
-            background: linear-gradient(180deg, #60a5fa, rgba(96, 165, 250, 0.15));
-        }
-
-        .floating-nozzle.pouring .fuel-stream {
-            height: 75px;
-            opacity: 1;
-            animation: streamFlicker 0.15s infinite alternate;
-        }
-
-        @keyframes streamFlicker {
-            from { transform: rotate(-18deg) scaleX(0.9); }
-            to { transform: rotate(-18deg) scaleX(1.25); }
         }
     </style>
 </head>
@@ -1175,59 +1177,123 @@
     </div>
 </div>
 
-<!-- ===== ІНТЕРАКТИВНА ЗАПРАВНА КОЛОНКА ===== -->
+<!-- ===== ДЕТАЛІЗОВАНА ІНТЕРАКТИВНА КОЛОНКА ===== -->
 <section class="pump-section" id="pumpSection">
     <div class="pump-top-title">Інтерактивна колонка (найвигідніший варіант)</div>
     <div class="pump-subtitle" id="pumpSubtitle">Очікування цін...</div>
 
-    <div class="pump-layout">
-        <div class="dispenser">
-            <div class="dispenser-header" id="pumpBadge">Заправка</div>
-            <div class="dispenser-screen">
-                <div class="lcd-row">
-                    <span class="lcd-label">Сума (грн)</span>
-                    <span class="lcd-value" id="pumpTotal">0.00</span>
+    <div class="pump-stage">
+        <div class="dispenser-unit">
+            <div class="dispenser-canopy"></div>
+            <div class="dispenser-body">
+                <span class="bolt tl"></span><span class="bolt tr"></span>
+                <span class="bolt bl"></span><span class="bolt br"></span>
+
+                <div class="lightbox" id="pumpBadge">Заправка</div>
+
+                <div class="lcd-bezel">
+                    <div class="lcd-row">
+                        <span class="lcd-label">Сума (грн)</span>
+                        <span class="lcd-value" id="pumpTotal">0.00</span>
+                    </div>
+                    <div class="lcd-row">
+                        <span class="lcd-label">Літри (л)</span>
+                        <span class="lcd-value" id="pumpLiters">0.00</span>
+                    </div>
+                    <div class="lcd-row">
+                        <span class="lcd-label">Ціна / л</span>
+                        <span class="lcd-value price" id="pumpUnitPrice">0.00</span>
+                    </div>
                 </div>
-                <div class="lcd-row">
-                    <span class="lcd-label">Літри (л)</span>
-                    <span class="lcd-value" id="pumpLiters">0.00</span>
+
+                <div class="vent-grille">
+                    <div class="vent-slit"></div>
+                    <div class="vent-slit"></div>
+                    <div class="vent-slit"></div>
                 </div>
-                <div class="lcd-row">
-                    <span class="lcd-label">Ціна / л</span>
-                    <span class="lcd-value price" id="pumpUnitPrice">0.00</span>
+
+                <div class="dispenser-actions">
+                    <button class="pump-btn hold-pour" id="holdPourBtn" type="button">Затисни — лляти</button>
+                    <button class="pump-btn" id="resetPumpBtn" type="button">Скинути</button>
                 </div>
             </div>
-            <div class="dispenser-actions">
-                <button class="pump-btn hold-pour" id="holdPourBtn" type="button">Затисни — лляти</button>
-                <button class="pump-btn" id="resetPumpBtn" type="button">Скинути</button>
-            </div>
+            <div class="dispenser-base"></div>
         </div>
 
-        <div class="nozzle-dock">
-            <div class="nozzle-slot" id="nozzleSlot" title="Натисніть ЛКМ, щоб взяти або повернути пістолет">
-                <svg id="dockNozzleSvg" width="70" height="70" viewBox="0 0 80 80" fill="none">
-                    <path d="M58 26 L28 26 L16 42 L22 47 L33 34 L45 34 L45 58 C45 62 49 65 53 65 L58 65 C62 65 65 62 65 58 L65 33 C65 29 62 26 58 26 Z" fill="#4ade80" id="dockNozzleBody"/>
-                    <path d="M46 42 L38 42 L38 56 L46 56 Z" fill="#0f172a"/>
-                    <rect x="52" y="34" width="6" height="22" rx="3" fill="#0f172a"/>
+        <div class="holster-panel">
+            <div class="nozzle-slot" id="nozzleSlot" title="ЛКМ — взяти або повернути пістолет">
+                <svg id="dockNozzleSvg" width="102" height="122" viewBox="0 0 120 140" fill="none">
+                    <defs>
+                        <linearGradient id="metalSpoutDock" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f1f5f9"/>
+                            <stop offset="45%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#334155"/>
+                        </linearGradient>
+                        <linearGradient id="gripGradDock" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#1e293b"/>
+                            <stop offset="50%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#020617"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Металевий носик -->
+                    <path d="M54 34 L22 50 C18 52 17 57 19 60 C21 63 25 64 29 62 L58 46 Z" fill="url(#metalSpoutDock)" stroke="#475569" stroke-width="1"/>
+                    <!-- Кільце фіксатора -->
+                    <rect x="44" y="34" width="10" height="16" rx="2" transform="rotate(-26 44 34)" fill="#64748b"/>
+                    <!-- Корпус пістолета -->
+                    <path d="M52 26 C52 20 58 16 65 16 L84 16 C92 16 98 22 98 30 L98 44 C98 50 94 55 88 57 L80 60 L78 96 C78 102 73 106 67 106 L60 106 C54 106 50 101 50 95 L52 54 L46 48 L52 26 Z" fill="#4ade80" id="dockNozzleShell" stroke="#0f172a" stroke-width="1.5"/>
+                    <!-- Внутрішня прогумована ручка -->
+                    <path d="M62 60 L74 60 L72 95 C72 98 69 100 66 100 L61 100 C58 100 56 98 56 95 L58 65 Z" fill="url(#gripGradDock)"/>
+                    <!-- Захисна скоба -->
+                    <path d="M54 50 C42 56 38 78 52 94" stroke="#1e293b" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <!-- Курок -->
+                    <path d="M62 56 L48 76" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Гумовий кожух шланга -->
+                    <path d="M58 106 L74 106 L71 124 L61 124 Z" fill="#1e293b"/>
                 </svg>
             </div>
-            <div class="nozzle-hint" id="nozzleHint">
-                ЛКМ по пістолету — взяти.<br>ПКМ (утримувати) — лляти.<br>Esc або клік сюди — повісити.
+            <div class="nozzle-hint">
+                <strong>ЛКМ</strong> по пістолету — взяти.<br>
+                <strong>ПКМ</strong> (утримувати) — лляти.<br>
+                <strong>Esc</strong> або клік по гнізду — повісити.
             </div>
         </div>
     </div>
 </section>
 
-<!-- Гнучкий шланг і пістолет біля курсора -->
+<!-- Гнучкий шланг із подвійним контуром і відблиском -->
 <svg class="hose-overlay" id="hoseOverlay">
-    <path id="hosePath" d="" stroke="#1f2937" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path id="hoseShadow" d="" stroke="rgba(0,0,0,0.55)" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path id="hoseBody" d="" stroke="#181c20" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path id="hoseHighlight" d="" stroke="rgba(148,163,184,0.32)" stroke-width="3" stroke-linecap="round" fill="none"/>
 </svg>
+
+<!-- Canvas для реалістичних крапель і струменя -->
+<canvas class="fuel-canvas" id="fuelCanvas"></canvas>
+
+<!-- Деталізований плаваючий пістолет -->
 <div class="floating-nozzle" id="floatingNozzle">
-    <div class="fuel-stream" id="fuelStream"></div>
-    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-        <path d="M58 26 L28 26 L16 42 L22 47 L33 34 L45 34 L45 58 C45 62 49 65 53 65 L58 65 C62 65 65 62 65 58 L65 33 C65 29 62 26 58 26 Z" fill="#4ade80" id="floatNozzleBody"/>
-        <path d="M46 42 L38 42 L38 56 L46 56 Z" fill="#0f172a"/>
-        <rect x="52" y="34" width="6" height="22" rx="3" fill="#0f172a"/>
+    <svg width="128" height="128" viewBox="0 0 120 140" fill="none">
+        <defs>
+            <linearGradient id="metalSpoutFloat" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="45%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="gripGradFloat" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="50%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+        </defs>
+        <path d="M54 34 L18 52 C14 54 13 59 15 62 C17 65 21 66 25 64 L58 46 Z" fill="url(#metalSpoutFloat)" stroke="#475569" stroke-width="1"/>
+        <rect x="44" y="34" width="10" height="16" rx="2" transform="rotate(-26 44 34)" fill="#64748b"/>
+        <path d="M52 26 C52 20 58 16 65 16 L84 16 C92 16 98 22 98 30 L98 44 C98 50 94 55 88 57 L80 60 L78 96 C78 102 73 106 67 106 L60 106 C54 106 50 101 50 95 L52 54 L46 48 L52 26 Z" fill="#4ade80" id="floatNozzleShell" stroke="#0f172a" stroke-width="1.5"/>
+        <path d="M62 60 L74 60 L72 95 C72 98 69 100 66 100 L61 100 C58 100 56 98 56 95 L58 65 Z" fill="url(#gripGradFloat)"/>
+        <path d="M54 50 C42 56 38 78 52 94" stroke="#1e293b" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g class="nozzle-trigger">
+            <path d="M62 56 L48 76" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <path d="M58 106 L74 106 L71 124 L61 124 Z" fill="#1e293b"/>
     </svg>
 </div>
 
@@ -1280,7 +1346,6 @@
     function animateValue(element, target, duration = 450) {
         const start = 0;
         const startTime = performance.now();
-
         function step(now) {
             const progress = Math.min((now - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
@@ -1291,7 +1356,7 @@
     }
 
     const bestOffers = { upg: null, ukrnafta: null };
-    let cheapestOffer = null; // { stationKey, stationName, fuelName, unitPrice, cost100 }
+    let cheapestOffer = null;
 
     function updateCheapestBadgeAndPump() {
         const upgCard = document.getElementById('card-upg');
@@ -1415,10 +1480,7 @@
         }
 
         function setAutoData(stationData, updatedAt) {
-            if (!stationData) {
-                setFallback();
-                return;
-            }
+            if (!stationData) { setFallback(); return; }
             autoPrices = stationData;
             petrolInput.value = stationData.petrol;
             gasInput.value = stationData.gas;
@@ -1458,7 +1520,7 @@
         return { setAutoData, setFallback, recalculate: calculate };
     }
 
-    // === ЛОГІКА ІНТЕРАКТИВНОЇ КОЛОНКИ ===
+    // === ЛОГІКА ДЕТАЛІЗОВАНОЇ КОЛОНКИ ТА CANVAS-СТРУМЕНЯ ===
     const pumpSection = document.getElementById('pumpSection');
     const pumpBadge = document.getElementById('pumpBadge');
     const pumpSubtitle = document.getElementById('pumpSubtitle');
@@ -1470,12 +1532,23 @@
 
     const nozzleSlot = document.getElementById('nozzleSlot');
     const dockNozzleSvg = document.getElementById('dockNozzleSvg');
-    const dockNozzleBody = document.getElementById('dockNozzleBody');
+    const dockNozzleShell = document.getElementById('dockNozzleShell');
     const floatingNozzle = document.getElementById('floatingNozzle');
-    const floatNozzleBody = document.getElementById('floatNozzleBody');
-    const fuelStream = document.getElementById('fuelStream');
+    const floatNozzleShell = document.getElementById('floatNozzleShell');
     const hoseOverlay = document.getElementById('hoseOverlay');
-    const hosePath = document.getElementById('hosePath');
+    const hoseShadow = document.getElementById('hoseShadow');
+    const hoseBody = document.getElementById('hoseBody');
+    const hoseHighlight = document.getElementById('hoseHighlight');
+
+    const fuelCanvas = document.getElementById('fuelCanvas');
+    const ctx = fuelCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        fuelCanvas.width = window.innerWidth;
+        fuelCanvas.height = window.innerHeight;
+    }
+    resizeCanvas();
 
     let isNozzleOut = false;
     let isPouring = false;
@@ -1489,18 +1562,16 @@
         const isUkrnafta = cheapestOffer && cheapestOffer.stationKey === 'ukrnafta';
 
         pumpSection.classList.toggle('theme-ukrnafta', Boolean(isUkrnafta));
-        fuelStream.classList.toggle('theme-ukrnafta', Boolean(isUkrnafta));
-
         const accentColor = isUkrnafta ? '#60a5fa' : '#4ade80';
-        dockNozzleBody.setAttribute('fill', accentColor);
-        floatNozzleBody.setAttribute('fill', accentColor);
+        dockNozzleShell.setAttribute('fill', accentColor);
+        floatNozzleShell.setAttribute('fill', accentColor);
 
         if (cheapestOffer) {
             pumpBadge.textContent = `${cheapestOffer.stationName} • ${cheapestOffer.fuelName}`;
             pumpSubtitle.textContent = `Зараз найдешевше на ${cheapestOffer.stationName}: ${cheapestOffer.fuelName} (${cheapestOffer.cost100.toFixed(0)} грн / 100 км)`;
         } else {
             pumpBadge.textContent = 'Немає цін';
-            pumpSubtitle.textContent = 'Введіть ціни на пальне вище, щоб активувати колонку';
+            pumpSubtitle.textContent = 'Введіть ціни вище, щоб активувати колонку';
         }
 
         pumpUnitPriceEl.textContent = unitPrice.toFixed(2);
@@ -1512,18 +1583,21 @@
         if (!isNozzleOut) return;
         const rect = nozzleSlot.getBoundingClientRect();
         const startX = rect.left + rect.width / 2;
-        const startY = rect.top + rect.height / 2;
-        const endX = cursorX + 36;
-        const endY = cursorY + 42;
+        const startY = rect.top + rect.height - 16;
+        const endX = cursorX + 48;
+        const endY = cursorY + 88;
         const midX = (startX + endX) / 2;
-        const sag = Math.max(80, Math.abs(endY - startY) * 0.45);
-        hosePath.setAttribute('d', `M ${startX} ${startY} Q ${midX} ${Math.max(startY, endY) + sag} ${endX} ${endY}`);
+        const sag = Math.max(95, Math.abs(endY - startY) * 0.45);
+        const d = `M ${startX} ${startY} Q ${midX} ${Math.max(startY, endY) + sag} ${endX} ${endY}`;
+        hoseShadow.setAttribute('d', d);
+        hoseBody.setAttribute('d', d);
+        hoseHighlight.setAttribute('d', d);
     }
 
     function pickUpNozzle(e) {
         if (!cheapestOffer) return;
         isNozzleOut = true;
-        dockNozzleSvg.style.opacity = '0.2';
+        dockNozzleSvg.style.opacity = '0.18';
         floatingNozzle.classList.add('active');
         hoseOverlay.classList.add('active');
         cursorX = e.clientX;
@@ -1541,12 +1615,31 @@
         hoseOverlay.classList.remove('active');
     }
 
+    function spawnFuelParticles() {
+        const isUkrnafta = cheapestOffer && cheapestOffer.stationKey === 'ukrnafta';
+        const baseColor = isUkrnafta ? [96, 165, 250] : [74, 222, 128];
+        const tipX = isNozzleOut ? cursorX - 6 : nozzleSlot.getBoundingClientRect().left + 26;
+        const tipY = isNozzleOut ? cursorY + 32 : nozzleSlot.getBoundingClientRect().top + 66;
+
+        for (let i = 0; i < 6; i++) {
+            particles.push({
+                x: tipX + (Math.random() - 0.5) * 4,
+                y: tipY + (Math.random() - 0.5) * 4,
+                vx: -2.2 - Math.random() * 2.5,
+                vy: 1.5 + Math.random() * 2.0,
+                r: 2 + Math.random() * 3.5,
+                life: 1,
+                color: baseColor
+            });
+        }
+    }
+
     function startPouring() {
         if (!cheapestOffer || isPouring) return;
         isPouring = true;
         lastFrameTime = performance.now();
         floatingNozzle.classList.add('pouring');
-        requestAnimationFrame(pourLoop);
+        requestAnimationFrame(mainLoop);
     }
 
     function stopPouring() {
@@ -1554,22 +1647,47 @@
         floatingNozzle.classList.remove('pouring');
     }
 
-    function pourLoop(now) {
-        if (!isPouring || !cheapestOffer) return;
-        const dt = (now - lastFrameTime) / 1000;
-        lastFrameTime = now;
-        // Швидкість наливу: приблизно 3.5 літра за секунду для наочності
-        litersPoured += dt * 3.5;
-        updatePumpDisplay();
-        requestAnimationFrame(pourLoop);
+    let loopActive = false;
+    function mainLoop(now) {
+        if (!loopActive) loopActive = true;
+        ctx.clearRect(0, 0, fuelCanvas.width, fuelCanvas.height);
+
+        if (isPouring && cheapestOffer) {
+            const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+            lastFrameTime = now;
+            litersPoured += dt * 3.5;
+            updatePumpDisplay();
+            spawnFuelParticles();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28; // гравітація
+            p.life -= 0.032;
+
+            if (p.life <= 0 || p.y > fuelCanvas.height) {
+                particles.splice(i, 1);
+                continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * p.life + 1, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${p.life * 0.85})`;
+            ctx.fill();
+        }
+
+        if (isPouring || particles.length > 0) {
+            requestAnimationFrame(mainLoop);
+        } else {
+            loopActive = false;
+        }
     }
 
     nozzleSlot.addEventListener('click', (e) => {
-        if (isNozzleOut) {
-            putBackNozzle();
-        } else {
-            pickUpNozzle(e);
-        }
+        if (isNozzleOut) putBackNozzle();
+        else pickUpNozzle(e);
     });
 
     window.addEventListener('mousemove', (e) => {
@@ -1582,33 +1700,24 @@
     });
 
     window.addEventListener('contextmenu', (e) => {
-        if (isNozzleOut) {
-            e.preventDefault();
-        }
+        if (isNozzleOut) e.preventDefault();
     });
 
     window.addEventListener('mousedown', (e) => {
-        if (isNozzleOut && e.button === 2) {
-            startPouring();
-        }
+        if (isNozzleOut && e.button === 2) startPouring();
     });
 
     window.addEventListener('mouseup', (e) => {
-        if (e.button === 2) {
-            stopPouring();
-        }
+        if (e.button === 2) stopPouring();
     });
 
     window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && isNozzleOut) {
-            putBackNozzle();
-        }
+        if (e.key === 'Escape' && isNozzleOut) putBackNozzle();
     });
 
     window.addEventListener('scroll', updateHose);
-    window.addEventListener('resize', updateHose);
+    window.addEventListener('resize', () => { resizeCanvas(); updateHose(); });
 
-    // Кнопка для смартфонів та альтернативного утримання
     holdPourBtn.addEventListener('mousedown', startPouring);
     holdPourBtn.addEventListener('mouseup', stopPouring);
     holdPourBtn.addEventListener('mouseleave', stopPouring);
