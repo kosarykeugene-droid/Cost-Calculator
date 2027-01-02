@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Газ чи Бензин — Калькулятор</title>
+    <title>Газ чи Бензин — UPG та UKRNAFTA</title>
     <style>
         * {
             box-sizing: border-box;
@@ -11,29 +11,40 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: radial-gradient(circle at top right, #0f3d21 0%, #0a140e 45%, #050706 100%);
-            color: #e9f5ed;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background: linear-gradient(135deg, #050806 0%, #090d11 50%, #05070a 100%);
+            color: #eef2f5;
             min-height: 100vh;
             margin: 0;
-            padding: 16px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        @media (max-width: 780px) {
+            .grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
         }
 
         .card {
-            background: linear-gradient(160deg, #111a14 0%, #0b100d 100%);
             padding: 28px 24px;
             border-radius: 16px;
-            border: 1px solid rgba(56, 211, 102, 0.25);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 197, 94, 0.08);
             width: 100%;
-            max-width: 410px;
             position: relative;
             overflow: hidden;
         }
 
-        /* Верхня акцентна смуга у стилі стели АЗС */
         .card::before {
             content: "";
             position: absolute;
@@ -41,12 +52,98 @@
             left: 0;
             right: 0;
             height: 4px;
+        }
+
+        /* ===== СТИЛЬ UPG (чорно-зелений) ===== */
+        .card.upg {
+            background: linear-gradient(160deg, #111a14 0%, #0b100d 100%);
+            border: 1px solid rgba(56, 211, 102, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 197, 94, 0.08);
+        }
+
+        .card.upg::before {
             background: linear-gradient(90deg, #16a34a, #4ade80, #16a34a);
         }
 
+        .card.upg .badge {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .card.upg input {
+            background-color: #070b08;
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            color: #ffffff;
+        }
+
+        .card.upg input:focus {
+            border-color: #4ade80;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+        }
+
+        .card.upg .result-box {
+            background: linear-gradient(145deg, #0d1610 0%, #070b08 100%);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .card.upg .reset-btn {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+        }
+
+        .card.upg .reset-btn:hover {
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        /* ===== СТИЛЬ UKRNAFTA (чорний та біло-синій) ===== */
+        .card.ukrnafta {
+            background: linear-gradient(160deg, #0f1620 0%, #080b10 100%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(37, 99, 235, 0.12);
+        }
+
+        .card.ukrnafta::before {
+            background: linear-gradient(90deg, #1d4ed8, #ffffff, #38bdf8);
+        }
+
+        .card.ukrnafta .badge {
+            color: #e0f2fe;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+        }
+
+        .card.ukrnafta input {
+            background-color: #070a0f;
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            color: #ffffff;
+        }
+
+        .card.ukrnafta input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+        }
+
+        .card.ukrnafta .result-box {
+            background: linear-gradient(145deg, #0c131d 0%, #06090e 100%);
+            border: 1px solid rgba(147, 197, 253, 0.22);
+        }
+
+        .card.ukrnafta .reset-btn {
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(147, 197, 253, 0.38);
+        }
+
+        .card.ukrnafta .reset-btn:hover {
+            background: rgba(59, 130, 246, 0.24);
+        }
+
+        /* ===== СПІЛЬНІ ЕЛЕМЕНТИ ===== */
         .header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .badge {
@@ -55,18 +152,15 @@
             font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: #4ade80;
-            background: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(74, 222, 128, 0.3);
             padding: 4px 10px;
             border-radius: 999px;
             margin-bottom: 10px;
         }
 
-        h1 {
+        h2 {
             font-size: 24px;
             font-weight: 800;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             margin: 0;
             color: #ffffff;
         }
@@ -79,16 +173,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            color: #a3c2ae;
+            color: #b4c3ce;
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
         }
 
         .fuel-tag {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             color: #050706;
             padding: 2px 8px;
@@ -103,39 +197,42 @@
             background: linear-gradient(135deg, #22c55e, #4ade80);
         }
 
+        .card.ukrnafta .fuel-tag.petrol {
+            background: linear-gradient(135deg, #e2e8f0, #ffffff);
+            color: #0f172a;
+        }
+
+        .card.ukrnafta .fuel-tag.gas {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            color: #ffffff;
+        }
+
         input {
             width: 100%;
-            padding: 14px 16px;
+            padding: 13px 16px;
             font-size: 24px;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
-            color: #ffffff;
-            background-color: #070b08;
-            border: 1px solid rgba(74, 222, 128, 0.25);
             border-radius: 10px;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input::placeholder {
-            color: #4b6354;
+            color: #51606e;
             font-weight: 500;
-            font-size: 18px;
+            font-size: 17px;
         }
 
         input:focus {
             outline: none;
-            border-color: #4ade80;
-            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
         }
 
         .result-box {
-            margin-top: 24px;
+            margin-top: 22px;
             padding: 18px 16px;
             border-radius: 12px;
-            background: linear-gradient(145deg, #0d1610 0%, #070b08 100%);
-            border: 1px solid rgba(74, 222, 128, 0.2);
             text-align: center;
-            min-height: 112px;
+            min-height: 116px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -151,29 +248,35 @@
             box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.08);
         }
 
+        .card.ukrnafta .result-box.gas-win {
+            border-color: rgba(96, 165, 250, 0.65);
+            box-shadow: inset 0 0 20px rgba(37, 99, 235, 0.14);
+        }
+
+        .card.ukrnafta .result-box.petrol-win {
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.07);
+        }
+
         .winner {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 800;
             margin-bottom: 10px;
-            letter-spacing: 0.2px;
         }
 
-        .winner.gas {
-            color: #4ade80;
-        }
-
-        .winner.petrol {
-            color: #fbbf24;
-        }
+        .card.upg .winner.gas { color: #4ade80; }
+        .card.upg .winner.petrol { color: #fbbf24; }
+        .card.ukrnafta .winner.gas { color: #60a5fa; }
+        .card.ukrnafta .winner.petrol { color: #ffffff; }
 
         .details {
             font-size: 15px;
-            color: #c2d6c8;
-            line-height: 1.6;
+            color: #c2d0da;
+            line-height: 1.5;
         }
 
         .economy {
-            font-size: 16px;
+            font-size: 15px;
             color: #ffffff;
             margin-bottom: 8px;
         }
@@ -183,10 +286,11 @@
             justify-content: space-between;
             padding: 4px 10px;
             margin-top: 4px;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.04);
             border-radius: 6px;
             font-variant-numeric: tabular-nums;
             font-size: 14px;
+            color: #cbd5e1;
         }
 
         .cost-row strong {
@@ -200,24 +304,17 @@
             padding: 10px 14px;
             font-size: 14px;
             font-weight: 600;
-            color: #4ade80;
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(74, 222, 128, 0.35);
             border-radius: 8px;
             cursor: pointer;
             transition: background 0.2s;
         }
 
-        .reset-btn:hover {
-            background: rgba(34, 197, 94, 0.18);
-        }
-
         .footer-info {
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 12px;
-            color: #7c9484;
+            color: #8294a3;
             text-align: center;
             line-height: 1.5;
         }
@@ -225,37 +322,75 @@
 </head>
 <body>
 
-<div class="card">
-    <div class="header">
-        <div class="badge">Калькулятор АЗС</div>
-        <h1>Газ чи Бензин</h1>
+<div class="grid">
+    <!-- UPG -->
+    <div class="card upg" id="card-upg">
+        <div class="header">
+            <div class="badge">Газ чи Бензин</div>
+            <h2>UPG</h2>
+        </div>
+
+        <div class="input-group">
+            <label for="upg-petrol">
+                <span>Ціна бензину (грн/л)</span>
+                <span class="fuel-tag petrol">A-95</span>
+            </label>
+            <input type="number" id="upg-petrol" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
+        </div>
+
+        <div class="input-group">
+            <label for="upg-gas">
+                <span>Ціна газу (грн/л)</span>
+                <span class="fuel-tag gas">LPG</span>
+            </label>
+            <input type="number" id="upg-gas" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
+        </div>
+
+        <div class="result-box" id="upg-result">
+            <div class="details">Завантаження цін...</div>
+        </div>
+
+        <button class="reset-btn" id="upg-reset" type="button">Повернути авто-ціни UPG</button>
+
+        <div class="footer-info">
+            <div class="consumption-info"></div>
+            <div id="upg-source" style="margin-top: 4px;"></div>
+        </div>
     </div>
 
-    <div class="input-group">
-        <label for="petrolPrice">
-            <span>Ціна бензину (грн/л)</span>
-            <span class="fuel-tag petrol">A-95</span>
-        </label>
-        <input type="number" id="petrolPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
-    </div>
+    <!-- UKRNAFTA -->
+    <div class="card ukrnafta" id="card-ukrnafta">
+        <div class="header">
+            <div class="badge">Газ чи Бензин</div>
+            <h2>UKRNAFTA</h2>
+        </div>
 
-    <div class="input-group">
-        <label for="gasPrice">
-            <span>Ціна газу (грн/л)</span>
-            <span class="fuel-tag gas">LPG</span>
-        </label>
-        <input type="number" id="gasPrice" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
-    </div>
+        <div class="input-group">
+            <label for="ukrnafta-petrol">
+                <span>Ціна бензину (грн/л)</span>
+                <span class="fuel-tag petrol">A-95</span>
+            </label>
+            <input type="number" id="ukrnafta-petrol" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
+        </div>
 
-    <div class="result-box" id="resultBox">
-        <div class="details">Завантаження цін...</div>
-    </div>
+        <div class="input-group">
+            <label for="ukrnafta-gas">
+                <span>Ціна газу (грн/л)</span>
+                <span class="fuel-tag gas">LPG</span>
+            </label>
+            <input type="number" id="ukrnafta-gas" step="0.01" min="0" placeholder="Завантаження..." inputmode="decimal">
+        </div>
 
-    <button class="reset-btn" id="resetBtn" type="button">Повернути авто-ціни</button>
+        <div class="result-box" id="ukrnafta-result">
+            <div class="details">Завантаження цін...</div>
+        </div>
 
-    <div class="footer-info">
-        <div id="consumptionInfo"></div>
-        <div id="priceSourceInfo" style="margin-top: 4px;"></div>
+        <button class="reset-btn" id="ukrnafta-reset" type="button">Повернути авто-ціни UKRNAFTA</button>
+
+        <div class="footer-info">
+            <div class="consumption-info"></div>
+            <div id="ukrnafta-source" style="margin-top: 4px;"></div>
+        </div>
     </div>
 </div>
 
@@ -265,108 +400,131 @@
     const GAS_CONSUMPTION = 12.5;
     // ==============================================
 
-    const petrolInput = document.getElementById('petrolPrice');
-    const gasInput = document.getElementById('gasPrice');
-    const resultBox = document.getElementById('resultBox');
-    const consumptionInfo = document.getElementById('consumptionInfo');
-    const priceSourceInfo = document.getElementById('priceSourceInfo');
-    const resetBtn = document.getElementById('resetBtn');
+    document.querySelectorAll('.consumption-info').forEach(el => {
+        el.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км • газ — ${GAS_CONSUMPTION} л/100 км`;
+    });
 
-    let latestAutoPrices = null;
+    function createStation(key) {
+        const petrolInput = document.getElementById(`${key}-petrol`);
+        const gasInput = document.getElementById(`${key}-gas`);
+        const resultBox = document.getElementById(`${key}-result`);
+        const sourceInfo = document.getElementById(`${key}-source`);
+        const resetBtn = document.getElementById(`${key}-reset`);
 
-    consumptionInfo.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км • газ — ${GAS_CONSUMPTION} л/100 км`;
+        let autoPrices = null;
 
-    function calculate() {
-        const pPrice = parseFloat(petrolInput.value.replace(',', '.'));
-        const gPrice = parseFloat(gasInput.value.replace(',', '.'));
+        function calculate() {
+            const pPrice = parseFloat(petrolInput.value.replace(',', '.'));
+            const gPrice = parseFloat(gasInput.value.replace(',', '.'));
 
-        resultBox.classList.remove('gas-win', 'petrol-win');
+            resultBox.classList.remove('gas-win', 'petrol-win');
 
-        if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
-            resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
-            return;
+            if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
+                resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
+                return;
+            }
+
+            const petrolCost100 = pPrice * PETROL_CONSUMPTION;
+            const gasCost100 = gPrice * GAS_CONSUMPTION;
+            const diff = Math.abs(petrolCost100 - gasCost100);
+
+            let winnerText = '';
+            let winnerClass = '';
+
+            if (gasCost100 < petrolCost100) {
+                winnerText = 'Вигідніше на газу';
+                winnerClass = 'gas';
+                resultBox.classList.add('gas-win');
+            } else if (petrolCost100 < gasCost100) {
+                winnerText = 'Вигідніше на бензині';
+                winnerClass = 'petrol';
+                resultBox.classList.add('petrol-win');
+            } else {
+                winnerText = 'Вартість однакова';
+            }
+
+            const diffText = diff > 0
+                ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км`
+                : 'Різниці немає';
+
+            resultBox.innerHTML = `
+                <div class="winner ${winnerClass}">${winnerText}</div>
+                <div class="economy">${diffText}</div>
+                <div class="cost-row">
+                    <span>Бензин (A-95)</span>
+                    <strong>${petrolCost100.toFixed(0)} грн / 100 км</strong>
+                </div>
+                <div class="cost-row">
+                    <span>Газ (LPG)</span>
+                    <strong>${gasCost100.toFixed(0)} грн / 100 км</strong>
+                </div>
+            `;
         }
 
-        const petrolCost100 = pPrice * PETROL_CONSUMPTION;
-        const gasCost100 = gPrice * GAS_CONSUMPTION;
-        const diff = Math.abs(petrolCost100 - gasCost100);
-
-        let winnerText = '';
-        let winnerClass = '';
-
-        if (gasCost100 < petrolCost100) {
-            winnerText = 'Вигідніше на газу';
-            winnerClass = 'gas';
-            resultBox.classList.add('gas-win');
-        } else if (petrolCost100 < gasCost100) {
-            winnerText = 'Вигідніше на бензині';
-            winnerClass = 'petrol';
-            resultBox.classList.add('petrol-win');
-        } else {
-            winnerText = 'Вартість однакова';
-        }
-
-        const diffText = diff > 0
-            ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км`
-            : 'Різниці немає';
-
-        resultBox.innerHTML = `
-            <div class="winner ${winnerClass}">${winnerText}</div>
-            <div class="economy">${diffText}</div>
-            <div class="cost-row">
-                <span>Бензин (A-95)</span>
-                <strong>${petrolCost100.toFixed(0)} грн / 100 км</strong>
-            </div>
-            <div class="cost-row">
-                <span>Газ (LPG)</span>
-                <strong>${gasCost100.toFixed(0)} грн / 100 км</strong>
-            </div>
-        `;
-    }
-
-    async function loadAutoPrices() {
-        try {
-            const response = await fetch('prices.json?t=' + Date.now());
-            if (!response.ok) throw new Error('Файл prices.json не знайдено');
-            const data = await response.json();
-
-            latestAutoPrices = data;
-            petrolInput.value = data.petrol;
-            gasInput.value = data.gas;
-            priceSourceInfo.textContent = `Авто-ціни: ${data.source} (${data.updated_at})`;
-            calculate();
-        } catch (err) {
-            petrolInput.placeholder = 'Наприклад, 76.50';
-            gasInput.placeholder = 'Наприклад, 56.90';
-            petrolInput.value = localStorage.getItem('lastPetrolPrice') || '';
-            gasInput.value = localStorage.getItem('lastGasPrice') || '';
-            priceSourceInfo.textContent = 'Авто-ціни недоступні, введіть вручну';
-            calculate();
-        }
-    }
-
-    function onManualInput() {
-        localStorage.setItem('lastPetrolPrice', petrolInput.value);
-        localStorage.setItem('lastGasPrice', gasInput.value);
-        if (latestAutoPrices) {
-            resetBtn.style.display = 'block';
-        }
-        calculate();
-    }
-
-    resetBtn.addEventListener('click', () => {
-        if (latestAutoPrices) {
-            petrolInput.value = latestAutoPrices.petrol;
-            gasInput.value = latestAutoPrices.gas;
+        function setAutoData(stationData, updatedAt) {
+            if (!stationData) {
+                setFallback();
+                return;
+            }
+            autoPrices = stationData;
+            petrolInput.value = stationData.petrol;
+            gasInput.value = stationData.gas;
+            sourceInfo.textContent = `Авто-ціни: ${stationData.source} (${updatedAt})`;
             resetBtn.style.display = 'none';
             calculate();
         }
-    });
 
-    petrolInput.addEventListener('input', onManualInput);
-    gasInput.addEventListener('input', onManualInput);
+        function setFallback() {
+            petrolInput.placeholder = 'Наприклад, 73.00';
+            gasInput.placeholder = 'Наприклад, 53.00';
+            petrolInput.value = localStorage.getItem(`${key}-lastPetrol`) || '';
+            gasInput.value = localStorage.getItem(`${key}-lastGas`) || '';
+            sourceInfo.textContent = 'Авто-ціни недоступні, введіть вручну';
+            calculate();
+        }
 
-    loadAutoPrices();
+        function onManualInput() {
+            localStorage.setItem(`${key}-lastPetrol`, petrolInput.value);
+            localStorage.setItem(`${key}-lastGas`, gasInput.value);
+            if (autoPrices) resetBtn.style.display = 'block';
+            calculate();
+        }
+
+        resetBtn.addEventListener('click', () => {
+            if (autoPrices) {
+                petrolInput.value = autoPrices.petrol;
+                gasInput.value = autoPrices.gas;
+                resetBtn.style.display = 'none';
+                calculate();
+            }
+        });
+
+        petrolInput.addEventListener('input', onManualInput);
+        gasInput.addEventListener('input', onManualInput);
+
+        return { setAutoData, setFallback };
+    }
+
+    const stations = {
+        upg: createStation('upg'),
+        ukrnafta: createStation('ukrnafta'),
+    };
+
+    async function loadAllPrices() {
+        try {
+            const response = await fetch('prices.json?t=' + Date.now());
+            if (!response.ok) throw new Error('prices.json не знайдено');
+            const data = await response.json();
+
+            stations.upg.setAutoData(data.upg, data.updated_at);
+            stations.ukrnafta.setAutoData(data.ukrnafta, data.updated_at);
+        } catch (err) {
+            stations.upg.setFallback();
+            stations.ukrnafta.setFallback();
+        }
+    }
+
+    loadAllPrices();
 </script>
 
 </body>
