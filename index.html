@@ -11,23 +11,86 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #050806 0%, #090d11 50%, #05070a 100%);
+            background: #050806;
             color: #eef2f5;
             min-height: 100vh;
             margin: 0;
-            padding: 24px 16px;
+            padding: 28px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            position: relative;
+            overflow-x: hidden;
         }
 
+        /* ===== ФОНОВА СІТКА ===== */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 85%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gridPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes gridPulse {
+            0% { opacity: 0.45; }
+            100% { opacity: 0.9; }
+        }
+
+        /* ===== ПЛАВАЮЧІ СВІТЛОВІ ПЛЯМИ (AMBIENT GLOW) ===== */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-upg {
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, #16a34a 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: floatUpg 14s ease-in-out infinite alternate;
+        }
+
+        .orb-ukrnafta {
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: floatUkrnafta 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatUpg {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(140px, 120px) scale(1.15); }
+        }
+
+        @keyframes floatUkrnafta {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-140px, -120px) scale(1.12); }
+        }
+
+        /* ===== СІТКА КАРТОК ===== */
         .grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
             width: 100%;
             max-width: 860px;
+            position: relative;
+            z-index: 1;
         }
 
         @media (max-width: 780px) {
@@ -37,12 +100,35 @@
             }
         }
 
+        /* ===== ПОЯВА КАРТОК ТА HOVER ===== */
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
         .card {
             padding: 28px 24px;
             border-radius: 16px;
             width: 100%;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
         }
 
         .card::before {
@@ -52,17 +138,62 @@
             left: 0;
             right: 0;
             height: 4px;
+            background-size: 200% 100%;
+            animation: shimmerBar 3.5s linear infinite;
+        }
+
+        @keyframes shimmerBar {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== ЗНАЧОК "ДЕШЕВШЕ" ===== */
+        .cheapest-badge {
+            display: none;
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card.is-cheapest .cheapest-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.75); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         /* ===== СТИЛЬ UPG (чорно-зелений) ===== */
         .card.upg {
-            background: linear-gradient(160deg, #111a14 0%, #0b100d 100%);
+            animation-delay: 0.05s;
+            background: linear-gradient(160deg, rgba(17, 26, 20, 0.92) 0%, rgba(11, 16, 13, 0.96) 100%);
             border: 1px solid rgba(56, 211, 102, 0.25);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 197, 94, 0.08);
         }
 
+        .card.upg:hover {
+            border-color: rgba(74, 222, 128, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 32px rgba(34, 197, 94, 0.18);
+        }
+
         .card.upg::before {
-            background: linear-gradient(90deg, #16a34a, #4ade80, #16a34a);
+            background-image: linear-gradient(90deg, #16a34a, #4ade80, #bbf7d0, #4ade80, #16a34a);
+        }
+
+        .card.upg .cheapest-badge {
+            color: #052e16;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
         }
 
         .card.upg .badge {
@@ -72,7 +203,7 @@
         }
 
         .card.upg input {
-            background-color: #070b08;
+            background-color: rgba(7, 11, 8, 0.9);
             border: 1px solid rgba(74, 222, 128, 0.25);
             color: #ffffff;
         }
@@ -93,19 +224,32 @@
             border: 1px solid rgba(74, 222, 128, 0.35);
         }
 
-        .card.upg .reset-btn:hover {
-            background: rgba(34, 197, 94, 0.18);
+        .card.upg .status-dot {
+            background-color: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
         }
 
         /* ===== СТИЛЬ UKRNAFTA (чорний та біло-синій) ===== */
         .card.ukrnafta {
-            background: linear-gradient(160deg, #0f1620 0%, #080b10 100%);
+            animation-delay: 0.18s;
+            background: linear-gradient(160deg, rgba(15, 22, 32, 0.92) 0%, rgba(8, 11, 16, 0.96) 100%);
             border: 1px solid rgba(56, 189, 248, 0.28);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(37, 99, 235, 0.12);
         }
 
+        .card.ukrnafta:hover {
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 32px rgba(59, 130, 246, 0.24);
+        }
+
         .card.ukrnafta::before {
-            background: linear-gradient(90deg, #1d4ed8, #ffffff, #38bdf8);
+            background-image: linear-gradient(90deg, #1d4ed8, #60a5fa, #ffffff, #60a5fa, #1d4ed8);
+        }
+
+        .card.ukrnafta .cheapest-badge {
+            color: #082f49;
+            background: linear-gradient(135deg, #e0f2fe, #60a5fa);
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
         }
 
         .card.ukrnafta .badge {
@@ -115,7 +259,7 @@
         }
 
         .card.ukrnafta input {
-            background-color: #070a0f;
+            background-color: rgba(7, 10, 15, 0.9);
             border: 1px solid rgba(147, 197, 253, 0.28);
             color: #ffffff;
         }
@@ -136,8 +280,9 @@
             border: 1px solid rgba(147, 197, 253, 0.38);
         }
 
-        .card.ukrnafta .reset-btn:hover {
-            background: rgba(59, 130, 246, 0.24);
+        .card.ukrnafta .status-dot {
+            background-color: #60a5fa;
+            box-shadow: 0 0 8px #60a5fa;
         }
 
         /* ===== СПІЛЬНІ ЕЛЕМЕНТИ ===== */
@@ -232,36 +377,37 @@
             padding: 18px 16px;
             border-radius: 12px;
             text-align: center;
-            min-height: 116px;
+            min-height: 150px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
         .result-box.gas-win {
             border-color: rgba(74, 222, 128, 0.55);
-            box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.08);
+            box-shadow: inset 0 0 22px rgba(34, 197, 94, 0.1), 0 0 18px rgba(34, 197, 94, 0.08);
         }
 
         .result-box.petrol-win {
             border-color: rgba(251, 191, 36, 0.55);
-            box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.08);
+            box-shadow: inset 0 0 22px rgba(245, 158, 11, 0.1), 0 0 18px rgba(245, 158, 11, 0.08);
         }
 
         .card.ukrnafta .result-box.gas-win {
             border-color: rgba(96, 165, 250, 0.65);
-            box-shadow: inset 0 0 20px rgba(37, 99, 235, 0.14);
+            box-shadow: inset 0 0 22px rgba(37, 99, 235, 0.16), 0 0 18px rgba(37, 99, 235, 0.12);
         }
 
         .card.ukrnafta .result-box.petrol-win {
             border-color: rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.07);
+            box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.08);
         }
 
         .winner {
             font-size: 20px;
             font-weight: 800;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .card.upg .winner.gas { color: #4ade80; }
@@ -278,37 +424,106 @@
         .economy {
             font-size: 15px;
             color: #ffffff;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
-        .cost-row {
+        .economy strong {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ===== СМУЖКИ ПОРІВНЯННЯ (PROGRESS BARS) ===== */
+        .bar-item {
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        .bar-label {
             display: flex;
             justify-content: space-between;
-            padding: 4px 10px;
-            margin-top: 4px;
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 6px;
-            font-variant-numeric: tabular-nums;
-            font-size: 14px;
+            font-size: 13px;
             color: #cbd5e1;
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
         }
 
-        .cost-row strong {
+        .bar-label strong {
             color: #ffffff;
         }
 
+        .bar-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card.upg .bar-fill.petrol {
+            background: linear-gradient(90deg, #d97706, #fbbf24);
+        }
+
+        .card.upg .bar-fill.gas {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+        }
+
+        .card.ukrnafta .bar-fill.petrol {
+            background: linear-gradient(90deg, #cbd5e1, #ffffff);
+        }
+
+        .card.ukrnafta .bar-fill.gas {
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+        }
+
+        /* ===== КНОПКА З БЛІКОМ ===== */
         .reset-btn {
             display: none;
+            position: relative;
+            overflow: hidden;
             width: 100%;
             margin-top: 14px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             font-size: 14px;
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.15s ease;
         }
 
+        .reset-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transition: left 0.55s ease;
+        }
+
+        .reset-btn:hover::after {
+            left: 140%;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+
+        .card.upg .reset-btn:hover {
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .card.ukrnafta .reset-btn:hover {
+            background: rgba(59, 130, 246, 0.24);
+        }
+
+        /* ===== ФУТЕР І ПУЛЬСУЮЧА КРАПКА ===== */
         .footer-info {
             margin-top: 16px;
             padding-top: 12px;
@@ -318,13 +533,39 @@
             text-align: center;
             line-height: 1.5;
         }
+
+        .source-line {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
     </style>
 </head>
 <body>
 
+<div class="bg-grid"></div>
+<div class="bg-orb orb-upg"></div>
+<div class="bg-orb orb-ukrnafta"></div>
+
 <div class="grid">
     <!-- UPG -->
     <div class="card upg" id="card-upg">
+        <div class="cheapest-badge">Дешевше</div>
         <div class="header">
             <div class="badge">Газ чи Бензин</div>
             <h2>UPG</h2>
@@ -354,12 +595,16 @@
 
         <div class="footer-info">
             <div class="consumption-info"></div>
-            <div id="upg-source" style="margin-top: 4px;"></div>
+            <div class="source-line">
+                <span class="status-dot"></span>
+                <span id="upg-source">Очікування...</span>
+            </div>
         </div>
     </div>
 
     <!-- UKRNAFTA -->
     <div class="card ukrnafta" id="card-ukrnafta">
+        <div class="cheapest-badge">Дешевше</div>
         <div class="header">
             <div class="badge">Газ чи Бензин</div>
             <h2>UKRNAFTA</h2>
@@ -389,7 +634,10 @@
 
         <div class="footer-info">
             <div class="consumption-info"></div>
-            <div id="ukrnafta-source" style="margin-top: 4px;"></div>
+            <div class="source-line">
+                <span class="status-dot"></span>
+                <span id="ukrnafta-source">Очікування...</span>
+            </div>
         </div>
     </div>
 </div>
@@ -403,6 +651,40 @@
     document.querySelectorAll('.consumption-info').forEach(el => {
         el.textContent = `Розхід: бензин — ${PETROL_CONSUMPTION} л/100 км • газ — ${GAS_CONSUMPTION} л/100 км`;
     });
+
+    function animateValue(element, target, duration = 450) {
+        const start = 0;
+        const startTime = performance.now();
+
+        function step(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(start + (target - start) * eased);
+            element.textContent = current;
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        }
+        requestAnimationFrame(step);
+    }
+
+    const bestCosts = { upg: null, ukrnafta: null };
+
+    function updateCheapestBadge() {
+        const upgCard = document.getElementById('card-upg');
+        const ukrnaftaCard = document.getElementById('card-ukrnafta');
+
+        upgCard.classList.remove('is-cheapest');
+        ukrnaftaCard.classList.remove('is-cheapest');
+
+        if (bestCosts.upg === null || bestCosts.ukrnafta === null) return;
+
+        if (bestCosts.upg < bestCosts.ukrnafta) {
+            upgCard.classList.add('is-cheapest');
+        } else if (bestCosts.ukrnafta < bestCosts.upg) {
+            ukrnaftaCard.classList.add('is-cheapest');
+        }
+    }
 
     function createStation(key) {
         const petrolInput = document.getElementById(`${key}-petrol`);
@@ -420,13 +702,19 @@
             resultBox.classList.remove('gas-win', 'petrol-win');
 
             if (isNaN(pPrice) || isNaN(gPrice) || pPrice <= 0 || gPrice <= 0) {
+                bestCosts[key] = null;
+                updateCheapestBadge();
                 resultBox.innerHTML = '<div class="details">Введіть ціни на обидва види пального</div>';
                 return;
             }
 
             const petrolCost100 = pPrice * PETROL_CONSUMPTION;
             const gasCost100 = gPrice * GAS_CONSUMPTION;
+            const maxCost = Math.max(petrolCost100, gasCost100);
             const diff = Math.abs(petrolCost100 - gasCost100);
+
+            bestCosts[key] = Math.min(petrolCost100, gasCost100);
+            updateCheapestBadge();
 
             let winnerText = '';
             let winnerClass = '';
@@ -443,22 +731,45 @@
                 winnerText = 'Вартість однакова';
             }
 
-            const diffText = diff > 0
-                ? `Економія: <strong>${diff.toFixed(0)} грн</strong> на 100 км`
+            const petrolPct = (petrolCost100 / maxCost) * 100;
+            const gasPct = (gasCost100 / maxCost) * 100;
+
+            const diffHtml = diff > 0
+                ? `Економія: <strong><span class="js-diff">0</span> грн</strong> на 100 км`
                 : 'Різниці немає';
 
             resultBox.innerHTML = `
                 <div class="winner ${winnerClass}">${winnerText}</div>
-                <div class="economy">${diffText}</div>
-                <div class="cost-row">
-                    <span>Бензин (A-95)</span>
-                    <strong>${petrolCost100.toFixed(0)} грн / 100 км</strong>
+                <div class="economy">${diffHtml}</div>
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Бензин (A-95)</span>
+                        <strong><span class="js-petrol-cost">0</span> грн / 100 км</strong>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill petrol" style="width: 0%;"></div>
+                    </div>
                 </div>
-                <div class="cost-row">
-                    <span>Газ (LPG)</span>
-                    <strong>${gasCost100.toFixed(0)} грн / 100 км</strong>
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>Газ (LPG)</span>
+                        <strong><span class="js-gas-cost">0</span> грн / 100 км</strong>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill gas" style="width: 0%;"></div>
+                    </div>
                 </div>
             `;
+
+            const diffEl = resultBox.querySelector('.js-diff');
+            if (diffEl) animateValue(diffEl, Math.round(diff));
+            animateValue(resultBox.querySelector('.js-petrol-cost'), Math.round(petrolCost100));
+            animateValue(resultBox.querySelector('.js-gas-cost'), Math.round(gasCost100));
+
+            requestAnimationFrame(() => {
+                resultBox.querySelector('.bar-fill.petrol').style.width = `${petrolPct}%`;
+                resultBox.querySelector('.bar-fill.gas').style.width = `${gasPct}%`;
+            });
         }
 
         function setAutoData(stationData, updatedAt) {
